@@ -1,0 +1,23 @@
+.DS_Store
+node_modules/
+*.zip
+*.csv
+private/
+exports/
+*-following-*.json
+following-review-rules*.json
+my-following-preferences*.json
+follower.js
+following.js
+follower-part*.js
+following-part*.js
+
+# A complete X export may contain private account data outside the relationship files.
+/data/
+/twitter-20*/
+/x-20*/
+/Your archive.html
+.env
+.env.*
+*.pem
+*.key

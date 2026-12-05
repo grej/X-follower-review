@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Following Review</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Following Review</h1>
+        <span id="ownerName"></span>
+      </div>
+      <div class="toolbar" id="actions" hidden>
+        <button id="refresh" hidden>Refresh scan</button
+        ><button id="openFile">Open scan file</button
+        ><button id="importArchive">Import X archive</button
+        ><button id="saveSnapshot" disabled>Export JSON</button
+        ><button id="export" class="primary" disabled>Export ranked CSV</button>
+      </div>
+    </header>
+    <main>
+      <form id="chooseOwner" hidden>
+        <h2>Choose an account</h2>
+        <p>
+          Your preferences and individual decisions are saved separately for each following list.
+        </p>
+        <label
+          >X username
+          <input
+            id="ownerInput"
+            required
+            pattern="@?[A-Za-z0-9_]{1,15}"
+            placeholder="@username"
+            autocomplete="off"
+        /></label>
+        <button class="primary">Open review</button>
+      </form>
+      <p id="status" role="status" aria-live="polite"></p>
+      <div id="workspace" class="workspace" hidden>
+        <aside>
+          <h2>Preferences</h2>
+          <p class="hint">Start with whom to keep. Then add the reasons you’d review a follow.</p>
+          <fieldset>
+            <legend>Follower checks</legend>
+            <label class="check"
+              ><input id="keepFollowers" type="checkbox" />Keep followers identified by a badge or
+              archive</label
+            >
+            <label class="check"
+              ><input id="checkUnknown" type="checkbox" />Send review matches with unknown follower
+              status to a separate check list</label
+            >
+          </fieldset>
+          <h3>My rules</h3>
+          <div id="rules"></div>
+          <button id="newRule">Add a rule</button>
+          <form id="ruleForm" class="editor" hidden>
+            <h3 id="editorTitle">New rule</h3>
+            <label
+              >What should happen?<select id="action">
+                <option value="keep">Keep</option>
+                <option value="review">Review</option>
+              </select></label
+            >
+            <label
+              >Reason shown in results<input
+                id="label"
+                type="text"
+                required
+                maxlength="100"
+                placeholder="Name this rule"
+            /></label>
+            <label>Match any of these phrases<textarea id="any" rows="3"></textarea></label>
+            <p class="hint">One phrase per line. Use @handle for an exact account.</p>
+            <details id="conditions">
+              <summary>Required phrases and exceptions</summary>
+              <label>Must also match every phrase<textarea id="all" rows="2"></textarea></label>
+              <label
+                >Skip this rule if any phrase matches<textarea id="except" rows="2"></textarea>
+              </label>
+            </details>
+            <label id="weightLabel" hidden
+              >Review points (1–10)<input
+                id="weight"
+                type="number"
+                min="1"
+                max="10"
+                value="1"
+                required
+            /></label>
+            <p id="ruleError" class="error" role="alert"></p>
+            <div class="toolbar">
+              <button class="primary">Save rule</button
+              ><button type="button" id="cancel">Cancel</button>
+            </div>
+          </form>
+          <hr />
+          <div class="toolbar">
+            <button id="importPrefs">Import rules</button
+            ><button id="exportPrefs">Export rules</button>
+          </div>
+          <p class="hint">
+            Rule files include follower settings. Individual account decisions stay in this browser.
+          </p>
+          <div id="confirmImport" class="editor" hidden>
+            <p id="importSummary"></p>
+            <div class="toolbar">
+              <button id="applyImport" class="primary">Apply imported rules</button
+              ><button id="cancelImport">Cancel</button>
+            </div>
+          </div>
+        </aside>
+        <section class="results">
+          <h2>Accounts</h2>
+          <p id="counts"></p>
+          <p id="archiveSummary" class="hint"></p>
+          <label id="archiveScopeLabel" hidden class="check"
+            ><input type="checkbox" id="archiveScope" />Review the following list from my archive,
+            including missing profiles</label
+          >
+          <div class="filters">
+            <label
+              >Show<select id="group">
+                <option value="">All accounts</option>
+                <option>Review</option>
+                <option>Check follower</option>
+                <option>Unranked</option>
+                <option>Keep</option>
+              </select></label
+            >
+            <label
+              >Find an account<input type="search" id="search" placeholder="Handle, name or bio"
+            /></label>
+          </div>
+          <p id="positionHint" class="hint">
+            Source position counts records from 1 in the selected file or scan snapshot.
+          </p>
+          <div id="list"></div>
+          <div class="pager">
+            <button id="prev">Previous</button><span id="page"></span
+            ><button id="next">Next</button>
+          </div>
+        </section>
+      </div>
+    </main>
+    <input id="archiveFiles" type="file" accept=".js" multiple hidden />
+    <input id="scanFile" type="file" accept=".csv,.json" hidden /><input
+      id="prefsFile"
+      type="file"
+      accept=".json"
+      hidden
+    />
+    <script type="module" src="review.mjs"></script>
+  </body>
+</html>
